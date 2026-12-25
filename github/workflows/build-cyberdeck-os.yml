@@ -1,9 +1,0 @@
-- name: Install libraries
-  run: |
-    arduino-cli lib install "Adafruit GFX Library"
-    arduino-cli lib install "Adafruit ST7735 and ST7789 Library"
-    arduino-cli lib install "RF24"
-    # Remove a biblioteca antiga do CC1101, se existir
-    arduino-cli lib uninstall "SmartRC-CC1101-Driver-Lib" || true
-    # Instala a versão otimizada para ESP32-S3 diretamente do GitHub
-    git clone https://github.com/adalborgo/ELECHOUSE_CC1101_ESP32_S3.git ~/Arduino/libraries/ELECHOUSE_CC1101_ESP32_S3
