@@ -1,0 +1,20 @@
+name: Build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install platformio
+      - run: pio run
+      - run: |
+          pip install esptool
+          esptool.py --chip esp32s3 merge_bin -o cyberdeck-os-full.bin --flash_mode dio --flash_size 16MB 0x0 .pio/build/esp32-s3-n16r8/bootloader.bin 0x8000 .pio/build/esp32-s3-n16r8/partitions.bin 0x10000 .pio/build/esp32-s3-n16r8/firmware.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cyberdeck
+          path: |
+            cyberdeck-os-full.bin
+            .pio/build/esp32-s3-n16r8/*.bin
